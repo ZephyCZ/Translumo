@@ -6,13 +6,13 @@
 </p>
   <h2 align="center" style="border: 0">Advanced Real-Time Screen Translator</h2>
 
-<p align="center"><strong>English</strong> | <a href="docs/README-RU.md"><strong>Русский</strong></a></p>
 
 ---
 # 🚀 Version 1.6.1 Update
 
-Replaced legacy System.Speech API with Windows.Media.SpeechSynthesis. 
+1. Replaced legacy System.Speech API with Windows.Media.SpeechSynthesis. 
 This enables support for modern Windows TTS OneCore voices available in Windows 10/11.
+2. Support capturing and selecting areas on every monitor (author: [lcubrilo](https://github.com/lcubrilo/Translumo/tree/fix/multi-monitor-capture))
 
 # 🚀 Version 1.6 + 1.1.0 Update
 
