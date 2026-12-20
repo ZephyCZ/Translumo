@@ -1,13 +1,14 @@
-﻿using System;
+﻿using Microsoft.Extensions.Logging;
+using OpenCvSharp;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
-using OpenCvSharp;
 using Translumo.Infrastructure;
+using Translumo.Infrastructure.Language;
 using Translumo.OCR;
 using Translumo.OCR.Configuration;
 using Translumo.Processing.Configuration;
@@ -256,7 +257,10 @@ namespace Translumo.Processing
                         TextDetectionResult bestDetected = GetBestDetectionResult(detectedResults, 3);
                         if (bestDetected.ValidityScore <= MIN_SCORE_THRESHOLD)
                         {
-                            sequentialText = false;
+                             sequentialText = false;
+#if DEBUG
+                            _logger.LogTrace(message: $"[VF: {bestDetected.ValidityScore:F4}] [T]: '{bestDetected.Text}'");
+#endif
                             continue;
                         }
 
@@ -268,6 +272,9 @@ namespace Translumo.Processing
                         }
 
                         sequentialText = false;
+#if DEBUG
+                        _logger.LogTrace(message: $"[VT: {bestDetected.ValidityScore:F4}] [T]: '{bestDetected.Text}'");
+#endif
                         //resultLogger.LogResults(detectedResults.Select(res => res.Result), screenshot);
                         activeTranslationTasks.Add(TranslateTextAsync(bestDetected.Text, iterationId));
                     }

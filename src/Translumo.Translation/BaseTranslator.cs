@@ -48,15 +48,15 @@ namespace Translumo.Translation
             {
                 try
                 {
-#if DEBUG
-                    Stopwatch sw = Stopwatch.StartNew();
-#endif
+//#if DEBUG
+//                    Stopwatch sw = Stopwatch.StartNew();
+//#endif
                     var result = await TranslateTextInternal(container, sourceText);
                     container.MarkContainerIsUsed(true);
-#if DEBUG
-                    sw.Stop();
-                    Logger.LogInformation($"Translation completed in {sw.ElapsedMilliseconds} ms. Memory: {GC.GetTotalMemory(false) / 1024 / 1024} MB");
-#endif
+//#if DEBUG
+//                    sw.Stop();
+//                    Logger.LogInformation($"Translation completed in {sw.ElapsedMilliseconds} ms. Memory: {GC.GetTotalMemory(false) / 1024 / 1024} MB");
+//#endif
                     return result;
                 }
                 catch (TranslationException ex)

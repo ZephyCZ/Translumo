@@ -13,6 +13,7 @@
 1. Replaced legacy System.Speech API with Windows.Media.SpeechSynthesis. 
 This enables support for modern Windows TTS OneCore voices available in Windows 10/11.
 2. Support capturing and selecting areas on every monitor (author: [lcubrilo](https://github.com/lcubrilo/Translumo/tree/fix/multi-monitor-capture))
+3. Added the Spanish language as the source language for OCR and translation.
 
 # 🚀 Version 1.6 + 1.1.0 Update
 
